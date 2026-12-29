@@ -1,6 +1,7 @@
 node_modules/
 .venv/
 dist/
+www/
 app/vendor/
 __pycache__/
 *.log
@@ -9,3 +10,7 @@ __pycache__/
 rules.json
 *rules*.json
 *.pdf
+
+# Signing keys are secret.
+*.jks
+*.keystore

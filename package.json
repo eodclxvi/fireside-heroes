@@ -9,9 +9,17 @@
     "postinstall": "node tools/copy-fonts.js",
     "start": "electron .",
     "test": "node --test \"test/*.test.js\"",
-    "dist": "electron-builder --publish never"
+    "dist": "electron-builder --publish never",
+    "web": "node tools/build-web.js",
+    "android": "npm run web && cap sync android"
   },
   "devDependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/cli": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.3",
     "@fontsource/alegreya-sans": "6.0.1",
     "@fontsource/grenze": "6.0.1",
     "electron": "45.8.2",
@@ -73,5 +81,8 @@
   },
   "homepage": "https://github.com/eodclxvi/fireside-heroes",
   "author": "eodclxvi",
-  "desktopName": "fireside-heroes.desktop"
+  "desktopName": "fireside-heroes.desktop",
+  "engines": {
+    "node": ">=24"
+  }
 }

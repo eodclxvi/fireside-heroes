@@ -16,9 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with: { node-version: 22, cache: npm }
+        with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm test
+      - run: npm run web
 
   installers:
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
@@ -31,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with: { node-version: 22, cache: npm }
+        with: { node-version: 24, cache: npm }
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libarchive-tools
       - run: npm ci
@@ -47,9 +48,44 @@ jobs:
             dist/*.exe
             dist/*.dmg
 
+  # Skipped with a notice until the signing key is set up. See the README.
+  android:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - if: env.KEY == ''
+        run: echo "::warning::No Android signing key, so no APK was built. The README explains how to add one."
+      - if: env.KEY != ''
+        uses: actions/checkout@v7
+      - if: env.KEY != ''
+        uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - if: env.KEY != ''
+        uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - if: env.KEY != ''
+        run: npm ci && npm run android
+      - if: env.KEY != ''
+        run: |
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/fireside.jks"
+          cd android && ./gradlew assembleRelease
+          mv app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/fireside-heroes-$(node -p "require('../package.json').version")-android.apk"
+        env:
+          ANDROID_KEYSTORE: ${{ runner.temp }}/fireside.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - if: env.KEY != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: installers-Android
+          if-no-files-found: error
+          path: ${{ runner.temp }}/*.apk
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: installers
+    needs: [installers, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write

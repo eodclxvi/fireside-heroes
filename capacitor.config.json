@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.eodclxvi.fireside",
+  "appName": "Fireside Heroes",
+  "webDir": "www",
+  "backgroundColor": "#12382f",
+  "android": {
+    "minWebViewVersion": 123
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

@@ -13,7 +13,7 @@ button.main,button[aria-pressed=true]:not(.tile):not(.slots *){background:var(--
 .hero{position:relative;background:var(--deep);color:#f6faf5;overflow:hidden;min-height:360px;display:flex;align-items:flex-end}.hero.big{min-height:min(560px,78vh)}.hero svg,.tile svg{position:absolute;inset:0;width:100%;height:100%}
 .shade{position:absolute;inset:0;background:linear-gradient(to top,var(--deep) 4%,transparent 62%)}.hero .fire{inset:auto;width:min(30vw,340px);height:auto;right:9vw;bottom:22px}.hero .in{position:relative;width:100%;padding:170px max(5vw,16px) 26px}.hero.big .in{max-width:none}
 h1{font-size:clamp(46px,10vw,84px);overflow-wrap:anywhere}.hero p{font-size:20px;margin-top:2px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ghost{background:#0006;color:#fff;border-color:#fff9}
-.bar,.steps{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;padding:8px max(5vw,16px)}.bar .in{display:flex;gap:8px;align-items:center;overflow-x:auto}.bar button,.steps .link{flex:none}
+.bar,.steps{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:var(--sat);z-index:3;padding:8px max(5vw,16px)}.bar .in{display:flex;gap:8px;align-items:center;overflow-x:auto}.bar button,.steps .link{flex:none}
 .steps .in{display:flex;gap:14px;align-items:center}.scroll{display:flex;gap:4px;overflow-x:auto}.scroll button{flex:none;border-color:transparent;padding-inline:12px}.scroll [aria-current]{background:var(--band);font-weight:700}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);margin-left:6px;vertical-align:middle}
 .foot{position:sticky;bottom:0;z-index:3;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}.foot .in{display:flex;justify-content:space-between;align-items:center;gap:12px}.foot .in>span:last-child{display:flex;gap:8px;flex:none}.foot button:not(.main){background:none;border-color:#fff8}.sum{font-size:15px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:20px}.opt{text-align:left;padding:12px 14px}.opt b{display:block;font:700 21px/1.1 Grenze,Georgia,serif}.opt span{font-size:15px}
@@ -37,3 +37,9 @@ footer{background:#0c2620;color:#cfe0d6;padding:22px max(5vw,16px);font-size:15p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .setup{min-height:100vh;display:grid;place-items:center;background:#12382f;color:#f6faf5;padding:32px 20px}.setup>div{width:min(620px,100%)}.setup .fire{width:220px;display:block;margin-bottom:18px}.setup code{background:#0005;padding:2px 6px;border-radius:5px}.setup button.main{background:#ff8266;border-color:#ff8266;color:#0b1f1a}.setup a{color:inherit}.ver{text-align:center;padding:0 0 18px;color:var(--soft);font-size:15px;margin:18px auto 0}
 @media(min-width:900px){.hero:not(.big){min-height:clamp(360px,42vw,560px)}}
+/* Phones: keep clear of the status bar, notch and home bar. --safe-area-inset-* comes from the Android app, env() from browsers. */
+:root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html{scroll-padding-top:calc(76px + var(--sat));-webkit-text-size-adjust:100%}
+body{padding:var(--sat) var(--sar) 0 var(--sal)}body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);background:#0b2620;z-index:5}
+.foot{padding-bottom:calc(10px + var(--sab))}footer{padding-bottom:calc(22px + var(--sab))}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tip{border:1.5px solid #ffffff80;border-radius:10px;padding:12px 16px}
