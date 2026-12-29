@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+dist/
+app/vendor/
+__pycache__/
+*.log
+
+# Rules text is copyrighted. Keep it, and the PDF it comes from, out of a public repository.
+rules.json
+*rules*.json
+*.pdf
