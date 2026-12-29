@@ -108,11 +108,11 @@ The tests use made-up sample rules. To test with real ones too, run `RULES=/path
 
 ### Releases
 
-The web app updates with every push to `main`. For a release, set the version in `package.json` to three numbers such as `1.1.0`, commit it, and push a matching tag:
+The web app updates with every push to `main`. For a release, set the version in `package.json` to three numbers such as `1.2.0`, commit it, and push a matching tag:
 
 ```sh
-git tag v1.1.0
-git push origin main v1.1.0
+git tag v1.2.0
+git push origin main v1.2.0
 ```
 
 GitHub builds the installers and adds them to a draft release. Check it, then publish it.
@@ -126,6 +126,10 @@ gh secret set ANDROID_KEYSTORE_PASSWORD
 ```
 
 Back up `fireside.jks` and its password, and never commit them.
+
+## License
+
+The code is under the [MIT License](LICENSE). It does not cover Daggerheart material, which belongs to its owners and stays under their license, or the fonts, which keep their own.
 
 ## Credits
 
